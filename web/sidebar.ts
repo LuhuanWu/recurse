@@ -21,7 +21,7 @@ import {
   LAST_AGENT_KEY,
   embedded,
 } from "./state.js";
-import { $, listEl, titleEl, inputEl } from "./dom.js";
+import { $, listEl, titleEl } from "./dom.js";
 import {
   MESSAGE_ICON,
   NEW_ICON,
@@ -68,7 +68,7 @@ import {
   switchComposerOwner,
 } from "./composer/view-state.js";
 import { conversationUiState } from "./conversation-ui-state/store.js";
-import { pendingSavedRecovery } from "./composer/index.js";
+import { focusComposerAtEnd, pendingSavedRecovery } from "./composer/index.js";
 import {
   newAgentDrafts,
   retainDraft,
@@ -645,7 +645,7 @@ export function openDraft(draft: Draft): void {
   renderSidebar();
   syncHistoryToSelection();
   refreshUpBtn();
-  inputEl.focus();
+  focusComposerAtEnd();
 }
 
 export function selectAgent(
